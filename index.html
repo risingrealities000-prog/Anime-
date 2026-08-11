@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Anime Couple ✨</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- =========================
+         LOADING SCREEN
+    ========================== -->
+
+    <div id="loadingScreen">
+
+        <div class="loading-content">
+
+            <div class="loading-heart">
+                ♡
+            </div>
+
+            <p>Preparing your story...</p>
+
+            <div class="loading-line">
+                <span></span>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         MAIN ANIMATION
+    ========================== -->
+
+    <main id="mainScene">
+
+        <!-- Background -->
+        <div class="sky"></div>
+
+        <!-- Decorative elements -->
+        <div id="particles"></div>
+        <div id="petals"></div>
+        <div id="stars"></div>
+
+
+        <!-- =========================
+             INTRO
+        ========================== -->
+
+        <section class="scene intro-scene">
+
+            <div class="intro-content">
+
+                <p class="small-title">
+                    ✦ A Little Story ✦
+                </p>
+
+                <h1>
+                    Our Anime Story
+                </h1>
+
+                <p class="subtitle">
+                    Some stories are better when they are animated.
+                </p>
+
+                <button id="startButton">
+                    Begin the Story
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             COUPLE SCENE
+        ========================== -->
+
+        <section class="scene couple-scene">
+
+            <div class="scene-title">
+
+                <p>Chapter One</p>
+
+                <h2>
+                    Two Characters...
+                </h2>
+
+            </div>
+
+
+            <!-- Girl -->
+
+            <div class="character girl">
+
+                <img
+                    src="assets/girl.png"
+                    alt="Anime girl"
+                >
+
+            </div>
+
+
+            <!-- Boy -->
+
+            <div class="character boy">
+
+                <img
+                    src="assets/boy.png"
+                    alt="Anime boy"
+                >
+
+            </div>
+
+
+            <!-- Dialogue -->
+
+            <div class="dialogue-box" id="dialogueBox">
+
+                <p id="dialogueText"></p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             FINAL SCENE
+        ========================== -->
+
+        <section class="scene final-scene">
+
+            <div class="final-content">
+
+                <div class="final-symbol">
+                    ✦
+                </div>
+
+                <h2>
+                    And their story
+                    <br>
+                    was only beginning...
+                </h2>
+
+                <p>
+                    ✨ To be continued ✨
+                </p>
+
+                <button id="replayButton">
+                    <i class="fa-solid fa-rotate-right"></i>
+                    Replay
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================
+         JAVASCRIPT LIBRARIES
+    ========================== -->
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+
+    <!-- Anime.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
+
+    <!-- Howler.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/howler/2.2.4/howler.min.js"></script>
+
+    <!-- Main JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+      </html>
