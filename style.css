@@ -1,0 +1,877 @@
+/* =========================================================
+   ANIME COUPLE — MAIN STYLE
+   ========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    font-family: "Poppins", sans-serif;
+    background: #101522;
+    color: #fff;
+}
+
+
+/* =========================================================
+   MAIN SCENE
+   ========================================================= */
+
+#mainScene {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   ANIME SKY BACKGROUND
+   ========================================================= */
+
+.sky {
+    position: absolute;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            circle at 50% 20%,
+            rgba(255, 226, 238, 0.9) 0%,
+            rgba(255, 226, 238, 0.25) 20%,
+            transparent 45%
+        ),
+        linear-gradient(
+            180deg,
+            #171d38 0%,
+            #313b67 38%,
+            #796b8b 68%,
+            #d6a6aa 100%
+        );
+
+    z-index: -5;
+}
+
+
+/* =========================================================
+   CINEMATIC LIGHT
+   ========================================================= */
+
+.sky::before {
+    content: "";
+
+    position: absolute;
+    width: 45vw;
+    height: 45vw;
+
+    left: 50%;
+    top: 18%;
+
+    transform: translate(-50%, -50%);
+
+    border-radius: 50%;
+
+    background: rgba(255, 239, 222, 0.22);
+
+    filter: blur(60px);
+}
+
+
+/* =========================================================
+   SCENE CONTAINER
+   ========================================================= */
+
+.scene {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    opacity: 0;
+    visibility: hidden;
+}
+
+
+/* =========================================================
+   INTRO SCENE
+   ========================================================= */
+
+.intro-scene {
+    opacity: 1;
+    visibility: visible;
+
+    text-align: center;
+    padding: 30px;
+}
+
+.intro-content {
+    max-width: 700px;
+
+    animation: introFloat 5s ease-in-out infinite;
+}
+
+.small-title {
+    font-size: 13px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+
+    opacity: 0.85;
+
+    margin-bottom: 18px;
+}
+
+.intro-content h1 {
+    font-family: "Cormorant Garamond", serif;
+
+    font-size: clamp(55px, 9vw, 110px);
+
+    line-height: 0.9;
+
+    font-weight: 600;
+
+    letter-spacing: -3px;
+
+    text-shadow:
+        0 5px 25px rgba(0, 0, 0, 0.25);
+}
+
+.subtitle {
+    margin-top: 25px;
+
+    font-size: clamp(13px, 2vw, 17px);
+
+    opacity: 0.82;
+}
+
+
+/* =========================================================
+   START BUTTON
+   ========================================================= */
+
+#startButton,
+#replayButton {
+    border: 1px solid rgba(255, 255, 255, 0.45);
+
+    background: rgba(255, 255, 255, 0.12);
+
+    color: white;
+
+    backdrop-filter: blur(15px);
+
+    -webkit-backdrop-filter: blur(15px);
+
+    padding: 14px 25px;
+
+    border-radius: 999px;
+
+    margin-top: 32px;
+
+    font-family: "Poppins", sans-serif;
+
+    font-size: 14px;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+#startButton:hover,
+#replayButton:hover {
+    transform: translateY(-4px);
+
+    background: rgba(255, 255, 255, 0.2);
+
+    box-shadow:
+        0 10px 35px rgba(0, 0, 0, 0.2);
+}
+
+#startButton i {
+    margin-left: 8px;
+}
+
+
+/* =========================================================
+   COUPLE SCENE
+   ========================================================= */
+
+.couple-scene {
+    align-items: flex-end;
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   SCENE TITLE
+   ========================================================= */
+
+.scene-title {
+    position: absolute;
+
+    top: 10%;
+
+    width: 100%;
+
+    text-align: center;
+
+    z-index: 10;
+
+    pointer-events: none;
+}
+
+.scene-title p {
+    font-size: 12px;
+
+    letter-spacing: 4px;
+
+    text-transform: uppercase;
+
+    opacity: 0.7;
+
+    margin-bottom: 8px;
+}
+
+.scene-title h2 {
+    font-family: "Cormorant Garamond", serif;
+
+    font-size: clamp(35px, 6vw, 70px);
+
+    font-weight: 500;
+}
+
+
+/* =========================================================
+   CHARACTERS
+   ========================================================= */
+
+.character {
+    position: absolute;
+
+    bottom: -5px;
+
+    height: 76vh;
+
+    z-index: 5;
+
+    display: flex;
+
+    align-items: flex-end;
+
+    pointer-events: none;
+}
+
+.character img {
+    display: block;
+
+    height: 100%;
+
+    width: auto;
+
+    max-width: 45vw;
+
+    object-fit: contain;
+
+    filter:
+        drop-shadow(
+            0 15px 25px rgba(0, 0, 0, 0.3)
+        );
+}
+
+
+/* GIRL */
+
+.girl {
+    left: 5%;
+
+    transform: translateX(-120%);
+}
+
+
+/* BOY */
+
+.boy {
+    right: 5%;
+
+    transform: translateX(120%);
+}
+
+
+/* =========================================================
+   CHARACTER IDLE MOVEMENT
+   ========================================================= */
+
+.girl img {
+    animation: characterFloat 4.5s ease-in-out infinite;
+}
+
+.boy img {
+    animation:
+        characterFloat 4.8s ease-in-out infinite reverse;
+}
+
+
+/* =========================================================
+   DIALOGUE BOX
+   ========================================================= */
+
+.dialogue-box {
+    position: absolute;
+
+    left: 50%;
+
+    bottom: 7%;
+
+    transform: translateX(-50%) translateY(40px);
+
+    width: min(650px, 85%);
+
+    min-height: 70px;
+
+    padding: 18px 25px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+    border-radius: 20px;
+
+    background: rgba(20, 25, 45, 0.38);
+
+    border: 1px solid rgba(255, 255, 255, 0.22);
+
+    backdrop-filter: blur(18px);
+
+    -webkit-backdrop-filter: blur(18px);
+
+    opacity: 0;
+
+    z-index: 20;
+
+    box-shadow:
+        0 15px 45px rgba(0, 0, 0, 0.2);
+}
+
+#dialogueText {
+    font-size: clamp(13px, 2vw, 17px);
+
+    line-height: 1.6;
+
+    letter-spacing: 0.2px;
+}
+
+
+/* =========================================================
+   FINAL SCENE
+   ========================================================= */
+
+.final-scene {
+    text-align: center;
+
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(255, 216, 225, 0.15),
+            transparent 45%
+        );
+}
+
+.final-content {
+    padding: 30px;
+
+    opacity: 0;
+
+    transform: translateY(30px);
+}
+
+.final-symbol {
+    font-size: 35px;
+
+    margin-bottom: 20px;
+
+    animation:
+        symbolRotate 5s linear infinite;
+}
+
+.final-content h2 {
+    font-family: "Cormorant Garamond", serif;
+
+    font-weight: 500;
+
+    font-size: clamp(38px, 7vw, 80px);
+
+    line-height: 0.95;
+}
+
+.final-content p {
+    margin-top: 25px;
+
+    font-size: 14px;
+
+    letter-spacing: 3px;
+
+    opacity: 0.75;
+}
+
+
+/* =========================================================
+   LOADING SCREEN
+   ========================================================= */
+
+#loadingScreen {
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 9999;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+    background:
+        linear-gradient(
+            135deg,
+            #171d38,
+            #403d68,
+            #8d6579
+        );
+
+    transition:
+        opacity 0.8s ease,
+        visibility 0.8s ease;
+}
+
+.loading-content {
+    width: 280px;
+}
+
+.loading-heart {
+    font-family: "Cormorant Garamond", serif;
+
+    font-size: 80px;
+
+    line-height: 1;
+
+    animation:
+        heartbeat 1.3s ease-in-out infinite;
+}
+
+.loading-content p {
+    margin-top: 20px;
+
+    font-size: 13px;
+
+    letter-spacing: 2px;
+
+    opacity: 0.8;
+}
+
+.loading-line {
+    width: 100%;
+
+    height: 2px;
+
+    margin-top: 20px;
+
+    overflow: hidden;
+
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.loading-line span {
+    display: block;
+
+    width: 0%;
+
+    height: 100%;
+
+    background: rgba(255, 255, 255, 0.85);
+
+    animation:
+        loadingProgress 2.2s ease forwards;
+}
+
+
+/* =========================================================
+   PARTICLE CONTAINERS
+   ========================================================= */
+
+#particles,
+#petals,
+#stars {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    pointer-events: none;
+
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   SPARKLES
+   ========================================================= */
+
+.sparkle {
+    position: absolute;
+
+    width: 4px;
+    height: 4px;
+
+    border-radius: 50%;
+
+    background: white;
+
+    box-shadow:
+        0 0 8px rgba(255, 255, 255, 0.9);
+
+    opacity: 0;
+
+    animation:
+        sparkleAnimation var(--duration) ease-in-out infinite;
+}
+
+
+/* =========================================================
+   STARS
+   ========================================================= */
+
+.star {
+    position: absolute;
+
+    width: 2px;
+    height: 2px;
+
+    border-radius: 50%;
+
+    background: white;
+
+    opacity: 0.6;
+
+    box-shadow:
+        0 0 8px rgba(255, 255, 255, 0.8);
+
+    animation:
+        starTwinkle var(--duration) ease-in-out infinite;
+}
+
+
+/* =========================================================
+   SAKURA PETALS
+   ========================================================= */
+
+.petal {
+    position: absolute;
+
+    top: -30px;
+
+    width: 12px;
+    height: 8px;
+
+    border-radius:
+        70% 30% 70% 30%;
+
+    background: rgba(255, 210, 225, 0.8);
+
+    filter:
+        drop-shadow(
+            0 2px 4px rgba(0, 0, 0, 0.1)
+        );
+
+    animation:
+        petalFall var(--fall-duration) linear infinite;
+
+    transform:
+        rotate(var(--rotation));
+}
+
+
+/* =========================================================
+   VIGNETTE
+   ========================================================= */
+
+#mainScene::after {
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    z-index: 100;
+
+    box-shadow:
+        inset 0 0 150px rgba(0, 0, 0, 0.32);
+}
+
+
+/* =========================================================
+   ANIMATIONS
+   ========================================================= */
+
+@keyframes introFloat {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+
+@keyframes characterFloat {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+
+@keyframes heartbeat {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    15% {
+        transform: scale(1.12);
+    }
+
+    30% {
+        transform: scale(1);
+    }
+
+    45% {
+        transform: scale(1.08);
+    }
+}
+
+
+@keyframes loadingProgress {
+
+    from {
+        width: 0%;
+    }
+
+    to {
+        width: 100%;
+    }
+}
+
+
+@keyframes sparkleAnimation {
+
+    0% {
+        opacity: 0;
+        transform: scale(0.4);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(0.4);
+    }
+}
+
+
+@keyframes starTwinkle {
+
+    0%,
+    100% {
+        opacity: 0.2;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+
+@keyframes petalFall {
+
+    0% {
+        transform:
+            translate3d(0, -40px, 0)
+            rotate(0deg);
+
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 0.9;
+    }
+
+    50% {
+        transform:
+            translate3d(
+                var(--sway),
+                50vh,
+                0
+            )
+            rotate(180deg);
+    }
+
+    100% {
+        transform:
+            translate3d(
+                calc(var(--sway) * -1),
+                110vh,
+                0
+            )
+            rotate(360deg);
+
+        opacity: 0.1;
+    }
+}
+
+
+@keyframes symbolRotate {
+
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* =========================================================
+   MOBILE RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+    .intro-content h1 {
+        letter-spacing: -1px;
+    }
+
+    .character {
+        height: 58vh;
+
+        bottom: 50px;
+    }
+
+    .character img {
+        max-width: 58vw;
+    }
+
+    .girl {
+        left: -8%;
+    }
+
+    .boy {
+        right: -8%;
+    }
+
+    .scene-title {
+        top: 8%;
+    }
+
+    .dialogue-box {
+        bottom: 4%;
+
+        width: 90%;
+
+        padding: 15px 18px;
+
+        min-height: 65px;
+    }
+
+    .final-content h2 {
+        font-size: 42px;
+    }
+}
+
+
+/* =========================================================
+   SMALL PHONES
+   ========================================================= */
+
+@media (max-width: 420px) {
+
+    .character {
+        height: 50vh;
+
+        bottom: 60px;
+    }
+
+    .character img {
+        max-width: 63vw;
+    }
+
+    .girl {
+        left: -15%;
+    }
+
+    .boy {
+        right: -15%;
+    }
+
+    .dialogue-box {
+        bottom: 3%;
+    }
+
+    .small-title {
+        font-size: 10px;
+        letter-spacing: 3px;
+    }
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}
